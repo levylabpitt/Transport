@@ -401,6 +401,7 @@
 				<Item Name="Waveform.Attributes.lvlib" Type="Library" URL="/&lt;userlib&gt;/LevyLab/Lockin-Multichannel/Waveform.Attributes/Waveform.Attributes.lvlib"/>
 				<Item Name="Lockin.Typedefs.lvlib" Type="Library" URL="/&lt;userlib&gt;/LevyLab/Lockin-Multichannel/Lockin.Typedefs/Lockin.Typedefs.lvlib"/>
 				<Item Name="Lockin.Utilities.lvlib" Type="Library" URL="/&lt;userlib&gt;/LevyLab/Lockin-Multichannel/Lockin.Utilities/Lockin.Utilities.lvlib"/>
+				<Item Name="XPUB.lvclass" Type="LVClass" URL="/&lt;userlib&gt;/LevyLab/Lockin-Multichannel/XPUB/XPUB.lvclass"/>
 			</Item>
 			<Item Name="vi.lib" Type="Folder">
 				<Item Name="VISA Configure Serial Port" Type="VI" URL="/&lt;vilib&gt;/Instr/_visa.llb/VISA Configure Serial Port"/>
