@@ -1,7 +1,7 @@
-<VI_Package_Builder_Settings Version="2018" Created_Date="2018-09-18 13:12:29" Modified_Date="2026-11-14 14:50:57" Creator="Patrick" Comments="" ID="195f2a627d4ad3751008c725b35a81fe">
+<VI_Package_Builder_Settings Version="2018" Created_Date="2018-09-18 13:12:29" Modified_Date="2026-12-14 23:21:54" Creator="Patrick" Comments="" ID="69f8b933fae4ca3800059553927ac8d9">
   <Library_General_Settings>
     <Package_File_Name>Levylab_lib_Transport</Package_File_Name>
-    <Library_Version>2.7.1.67</Library_Version>
+    <Library_Version>2.8.0.68</Library_Version>
     <Auto_Increment_Version>false</Auto_Increment_Version>
     <Library_Source_Folder>..\src</Library_Source_Folder>
     <Library_Output_Folder>..\builds\Package</Library_Output_Folder>
@@ -17,7 +17,7 @@
   </Library_General_Settings>
   <Advanced_Settings>
     <Package_Dependencies>
-      <Additional_External_Dependencies>levylab_lib_lockin_multichannel &gt;=3.10.5.105</Additional_External_Dependencies>
+      <Additional_External_Dependencies>levylab_lib_lockin_multichannel &gt;=3.11.0.108</Additional_External_Dependencies>
       <Additional_External_Dependencies>levylab_lib_plym &gt;=1.0.1.3</Additional_External_Dependencies>
       <Package_Conflicts>levylab_lib_control_experiment &gt;=1.0.0.2</Package_Conflicts>
       <Package_Conflicts>levylab_lib_transport_server &gt;=0.0.0.1</Package_Conflicts>
@@ -55,8 +55,20 @@ Server used for scripting and performing asynchronous transport measurments.
       <Copyright/>
       <Packager/>
       <URL/>
-      <Release_Notes>### 2.7.1
-- update dependency to require Multichannel Lockin 1.10.5.105</Release_Notes>
+      <Release_Notes>### 2.8.0
+
+**Compatibility:**
+- **Requires Multichannel Lockin 3.11.0.108 or later.** Update the lock-in package, the lock-in executable and Transport together.
+- **The lock-in's filter time constant changed (Multichannel-Lockin#206).** Before 3.11 the lock-in filtered with twice the time constant that was set. It now uses the set value, so at the same TC a measurement settles twice as fast and the white noise on X and Y is about 1.4 times higher. To keep the old filtering, double the TC in your scripts and presets (the maximum is 10 s). Settled amplitudes are unchanged.
+
+Changes
+- Relinked against Multichannel Lockin 3.11.0, Instrument Framework 1.15.15, RemoteControl.ZMQ 1.5.6, JSON-RPC 1.3.2 and labview-zmq 3.7.2.
+- THz time delay: Transport sends only `Fs` and `#s` to `setSampling`. With lock-in 3.11 this no longer sets a very high output rate, which could cause growing memory use and DAQ overruns; the lock-in now chooses the output rate from the time constant. If the lock-in is running, `setSampling` stops it, applies the new timing and restarts it.
+- labview-zmq 3.7.2 no longer needs the Visual C++ 2010 redistributable.
+- The lock-in can now stream data to subscribers (`state`, `results`, waveforms, sweeps) on port 29169. Transport does not use the stream yet.
+
+Known issues
+- The sampling section written to the experiment comments lists `Fs` and `#s` but not the lock-in's output rate. Use `getFsOut` to record it.</Release_Notes>
     </Description>
     <Destinations>
       <Toolkit_VIs>
@@ -294,7 +306,7 @@ Server used for scripting and performing asynchronous transport measurments.
         <Path>..\src\Attributes</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>31A5A22E9D49B0C36C51F3A38CC78E6D</GUID>
+      <GUID>530279D9E1D53A887C71C592926CB200</GUID>
     </Functions_Palette_Data>
     <Functions_Palette_Data>
       <Parent_Palette_Index>0</Parent_Palette_Index>
@@ -413,7 +425,7 @@ Server used for scripting and performing asynchronous transport measurments.
         <Path>..\src\Control Experiment\Comments</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>1503EFB5881E6AF758D58C5C94C95B9F</GUID>
+      <GUID>BE1642E27D9263D4AA0C168C6E95B146</GUID>
     </Functions_Palette_Data>
     <Functions_Palette_Data>
       <Parent_Palette_Index>0</Parent_Palette_Index>
@@ -504,7 +516,7 @@ Server used for scripting and performing asynchronous transport measurments.
         <Path>..\src\Transport\Transport.showUI.vi</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>E00841513B25B51719C793698FF3FB3A</GUID>
+      <GUID>71B1D1A0F94096E4DCA33F703E5AF50F</GUID>
     </Functions_Palette_Data>
     <Functions_Palette_Data>
       <Parent_Palette_Index>0</Parent_Palette_Index>
@@ -553,7 +565,7 @@ Server used for scripting and performing asynchronous transport measurments.
         <Path>..\src\Transport Server\Transport Server.vi</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>56CDC4392CBA5456D3415B49FD1EEFA1</GUID>
+      <GUID>53117A2E01F0A6F1F32576598B9910B3</GUID>
     </Functions_Palette_Data>
     <Functions_Palette_Data>
       <Parent_Palette_Index>1</Parent_Palette_Index>
@@ -840,7 +852,7 @@ Server used for scripting and performing asynchronous transport measurments.
         <Path>..\src\Control Experiment\API\Write Wiring Configuration v2.vi</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>73117D7900D7CFF8DF5B3E2354D55B58</GUID>
+      <GUID>A9F43E7965B878133AE7A6C1FF42D0A9</GUID>
     </Functions_Palette_Data>
     <Functions_Palette_Data>
       <Parent_Palette_Index>1</Parent_Palette_Index>
@@ -987,7 +999,7 @@ Server used for scripting and performing asynchronous transport measurments.
         <Path>..\src\Control Experiment\API (File)\Save Transport ITX File.vi</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>27F25099F397A1D40609C32D80B793AA</GUID>
+      <GUID>5DB99C1B96CB833B2427050355B1918E</GUID>
     </Functions_Palette_Data>
     <Functions_Palette_Data>
       <Parent_Palette_Index>1</Parent_Palette_Index>
@@ -1148,7 +1160,7 @@ Server used for scripting and performing asynchronous transport measurments.
         <Path>..\src\Control Experiment\Comments\Comments.Create Lockin AO Description.vi</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>2A7FAE96CA245BC728B8F8FB1A5E044B</GUID>
+      <GUID>A83A757584AC25E9DFBD1A38CB647D46</GUID>
     </Functions_Palette_Data>
     <Functions_Palette_Data>
       <Parent_Palette_Index>1</Parent_Palette_Index>
@@ -1673,7 +1685,7 @@ Server used for scripting and performing asynchronous transport measurments.
         <Path>..\src\Control Experiment\subVIs\Cast Unknown Instrument to Instrument Type.vi</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>4B1C4EF9D25DB0FCBC08A2BBA0650846</GUID>
+      <GUID>2F2C4FA6293C1BF2762940F2B69BBAFA</GUID>
     </Functions_Palette_Data>
     <Functions_Palette_Data>
       <Parent_Palette_Index>1</Parent_Palette_Index>
@@ -1750,7 +1762,7 @@ Server used for scripting and performing asynchronous transport measurments.
         <Path>..\src\Control Experiment\Tests\Test Write.vi</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>CF2CA78365A89D12AA0C67AE08B444D2</GUID>
+      <GUID>7542CA8D5D9A24CA189B402DB1CECEAF</GUID>
     </Functions_Palette_Data>
     <Functions_Palette_Data>
       <Parent_Palette_Index>4</Parent_Palette_Index>
@@ -1869,7 +1881,7 @@ Server used for scripting and performing asynchronous transport measurments.
         <Path>..\src\Control Experiment\API\Dictionary\Read All Dictionary Elements.vi</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>5E302D1216AB8DB54C0CDE976B2BB78D</GUID>
+      <GUID>75C52C600878FF5A59E2F152398F5D80</GUID>
     </Functions_Palette_Data>
     <Functions_Palette_Data>
       <Parent_Palette_Index>2</Parent_Palette_Index>
@@ -1904,7 +1916,7 @@ Server used for scripting and performing asynchronous transport measurments.
         <Path>..\src\Transport\API (file)\Read Lockin_Sweep.json.vi</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>BA25158EBF9DE2D5568890ED81553440</GUID>
+      <GUID>03468B9A73CD16F6958AAA34AEAE3DC1</GUID>
     </Functions_Palette_Data>
     <Functions_Palette_Data>
       <Parent_Palette_Index>2</Parent_Palette_Index>
@@ -2079,7 +2091,7 @@ Server used for scripting and performing asynchronous transport measurments.
         <Path>..\src\Transport\Private\THz_TimeDelay.vi</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>1DBF61B8A8773309600085440497426A</GUID>
+      <GUID>3822EDD66BCA64204D67F52B2A57915A</GUID>
     </Functions_Palette_Data>
     <Functions_Palette_Data>
       <Parent_Palette_Index>3</Parent_Palette_Index>
@@ -2198,7 +2210,7 @@ Server used for scripting and performing asynchronous transport measurments.
         <Path>..\src\Transport Server\Inst.Transport\Documentation.vi</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>B9AC3962ED8E7BFB46E142E526C91053</GUID>
+      <GUID>204F53A5BE6324CBFBF462CAE391C4FE</GUID>
     </Functions_Palette_Data>
     <Functions_Palette_Data>
       <Parent_Palette_Index>0</Parent_Palette_Index>
@@ -2457,7 +2469,7 @@ Server used for scripting and performing asynchronous transport measurments.
         <Path>..\src\Transport Server\Inst.Transport\API\showUI.vi</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>F28B30A45B7AC816E83AF1301D5F9E11</GUID>
+      <GUID>EB000C573D4C2E18646AC85F503DC3E7</GUID>
     </Functions_Palette_Data>
     <Functions_Palette_Data>
       <Parent_Palette_Index>12</Parent_Palette_Index>
@@ -2604,7 +2616,7 @@ Server used for scripting and performing asynchronous transport measurments.
         <Path>..\src\Transport Server\Inst.Transport\Overrides\onStop.vi</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>B720ABED41ADD34A932227A704DEB32B</GUID>
+      <GUID>F1BE53FBCE0E0EA8E80EAE20C50704C2</GUID>
     </Functions_Palette_Data>
     <Functions_Palette_Data>
       <Parent_Palette_Index>12</Parent_Palette_Index>
@@ -2681,7 +2693,7 @@ Server used for scripting and performing asynchronous transport measurments.
         <Path>..\src\Transport Server\Inst.Transport\Private\Variant to Display String.vi</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>3008E142A8FA8C9F41B19F16F2217BA9</GUID>
+      <GUID>2E71B6662828B8786B152DFD70801BAE</GUID>
     </Functions_Palette_Data>
     <Functions_Palette_Data>
       <Parent_Palette_Index>12</Parent_Palette_Index>
@@ -2716,7 +2728,7 @@ Server used for scripting and performing asynchronous transport measurments.
         <Path>..\src\Transport Server\Inst.Transport\Protected\Inst.Transport.Public API.vi</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>F9BF387269801443ADCF09C0ECBEB437</GUID>
+      <GUID>9453B0F2CC5AE8F541C4BE4FF262DC8F</GUID>
     </Functions_Palette_Data>
     <Functions_Palette_Data>
       <Parent_Palette_Index>12</Parent_Palette_Index>
@@ -2779,7 +2791,7 @@ Server used for scripting and performing asynchronous transport measurments.
         <Path>..\src\Transport Server\Inst.Transport\Tests\Test setExptParam.vi</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>58CEE7166EDB417186924F28F88189A2</GUID>
+      <GUID>4079D44D9E0BD3AE9ADA91E7DA987A15</GUID>
     </Functions_Palette_Data>
     <Functions_Palette_Data>
       <Parent_Palette_Index>14</Parent_Palette_Index>
@@ -2884,7 +2896,7 @@ Server used for scripting and performing asynchronous transport measurments.
         <Path>..\src\Transport Server\Inst.Transport\Overrides\Commands\Handle setConfiguration.vi</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>4428E8870A3920BD9A8A08336349492A</GUID>
+      <GUID>BE531B32A03F4C7E63D6004964205690</GUID>
     </Functions_Palette_Data>
     <Functions_Palette_Data>
       <Parent_Palette_Index>14</Parent_Palette_Index>
@@ -2947,7 +2959,7 @@ Server used for scripting and performing asynchronous transport measurments.
         <Path>..\src\Transport Server\Inst.Transport\Overrides\Configuration\Write Configuration File.vi</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>1BA6194C3785D5BD6847FD580B07CEBA</GUID>
+      <GUID>36BE9A79FD0BDD33D7437BEE3A78F7A6</GUID>
     </Functions_Palette_Data>
     <Functions_Palette_Data>
       <Parent_Palette_Index>14</Parent_Palette_Index>
@@ -3080,7 +3092,7 @@ Server used for scripting and performing asynchronous transport measurments.
         <Path>..\src\Transport Server\Inst.Transport\Overrides\SMO\Get SMO Vendor.vi</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>A439C28CFE443D4DCECE97E25E78B1CB</GUID>
+      <GUID>763A5F62F432022E597C797348DD8BC2</GUID>
     </Functions_Palette_Data>
     <Functions_Palette_Data>
       <Parent_Palette_Index>0</Parent_Palette_Index>
@@ -3157,7 +3169,7 @@ Server used for scripting and performing asynchronous transport measurments.
         <Path>..\src\Attributes\Set StateName.vi</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>B1F68618B2F4C6CC330E15925C341E01</GUID>
+      <GUID>AC3ABD64E6523F77624A9F2B9920B97D</GUID>
     </Functions_Palette_Data>
     <Functions_Palette_Data>
       <Parent_Palette_Index>2</Parent_Palette_Index>
@@ -3332,7 +3344,7 @@ Server used for scripting and performing asynchronous transport measurments.
         <Path>..\src\Transport\API (class)\Read Dependencies.vi</Path>
         <VI_Title/>
       </Items_Data>
-      <GUID>36E7E7917682417F338D0BFD21BF2625</GUID>
+      <GUID>3BD16B7B73E88D7F898735BD3EAC5F40</GUID>
     </Functions_Palette_Data>
   </Library_Palette_Definition>
 </VI_Package_Builder_Settings>
